@@ -55,4 +55,3 @@ Once you have a basic retriever and generator working, strong next topics includ
 ## Conclusion
 
 Retrieval-Augmented Generation turns a standalone language model into a knowledge-aware system capable of consulting external evidence on demand. Pairing solid retrieval with careful evaluation is key to building dependable AI applications.
-
