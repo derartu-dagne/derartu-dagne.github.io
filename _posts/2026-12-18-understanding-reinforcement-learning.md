@@ -1,14 +1,4 @@
 
----
-layout: post
-title: "Understanding Reinforcement Learning"
-date: 2026-12-18
-categories: [reinforcement-learning]
-description: "An introduction to the fundamental concepts of reinforcement learning."
----
-
-Reinforcement learning (RL) is a machine learning approach in which an agent learns to make decisions through interaction with an environment.
-
 ## 1. What Is Reinforcement Learning?
 
 An agent observes the environment, takes actions, and receives rewards. Through repeated interaction, it learns a policy that helps it achieve its objectives.
