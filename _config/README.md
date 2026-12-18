@@ -1,7 +1,7 @@
 title: "Derartu Dagne"
 description: "Research, tutorials, and notes on artificial intelligence."
 
-url: "https://github.io"
+url: "https://derartu-dagne.github.io"
 baseurl: ""
 
 markdown: kramdown
