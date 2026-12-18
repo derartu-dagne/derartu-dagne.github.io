@@ -113,7 +113,7 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
-    .muted { color: var(--muted); font-size: 0.88rem; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .chip {
       font-size: 0.74rem;
@@ -124,7 +124,7 @@
     }
     section { padding: 36px 0; border-top: 1px solid var(--line); }
     h2 { font-size: 1.35rem; letter-spacing: -0.025em; margin-bottom: 16px; }
-    .split { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 24px; }
+    .focus-copy { display: grid; gap: 12px; max-width: 68ch; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .card h3 { font-size: 1rem; margin-bottom: 8px; }
     .card p { font-size: 0.88rem; color: var(--muted); }
@@ -139,7 +139,7 @@
       justify-content: space-between;
     }
     @media (max-width: 760px) {
-      .hero, .split, .grid3 { grid-template-columns: 1fr; }
+      .hero, .grid3 { grid-template-columns: 1fr; }
       .hero { padding-top: 48px; }
     }
   </style>
@@ -185,16 +185,9 @@
 
     <section id="focus">
       <h2>Research Focus</h2>
-      <div class="split">
-        <div class="muted" style="display:grid;gap:12px">
-          <p>My work bridges language modeling, preference alignment, and structured knowledge retrieval so automated systems can reason reliably across languages.</p>
-          <p>Alongside academic research, I share open-source implementations and technical notes covering fine-tuning, reinforcement learning, and retrieval architectures.</p>
-        </div>
-        <div class="card">
-          <div class="tag" style="margin-bottom:6px">Current Direction</div>
-          <h3>Cooperative Domain Assistance</h3>
-          <p>Coordinating specialized language agents with structured domain knowledge for multilingual agricultural and poultry support.</p>
-        </div>
+      <div class="muted focus-copy">
+        <p>My work bridges language modeling, preference alignment, and structured knowledge retrieval so automated systems can reason reliably across languages.</p>
+        <p>Alongside academic research, I share open-source implementations and technical notes covering fine-tuning, reinforcement learning, and retrieval architectures.</p>
       </div>
     </section>
 
