@@ -1,0 +1,501 @@
+---
+layout: none
+title: "Educational Blog"
+permalink: /blog/
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Educational Blog | Derartu Dagne</title>
+  <meta name="description" content="Educational articles and tutorials on artificial intelligence, machine learning, large language models, and reinforcement learning.">
+
+  <style>
+    :root {
+      --bg: #090b14;
+      --surface: #101421;
+      --text: #eef1fa;
+      --muted: #a2abc0;
+      --line: rgba(174,188,220,.14);
+      --purple: #9b8cff;
+      --cyan: #67dff2;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --text: #171b2a;
+      --muted: #596277;
+      --line: rgba(30,41,70,.13);
+      --purple: #6253d8;
+      --cyan: #087f9c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      transition: background .2s, color .2s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(900px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+
+    nav .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .theme {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: .8rem;
+    }
+
+    .hero {
+      padding: 75px 0 48px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: .75rem;
+      letter-spacing: .12em;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 3.8rem);
+      letter-spacing: -.05em;
+      line-height: 1.15;
+      background: linear-gradient(110deg, #b4a8ff, #69e3ef);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin-top: 20px;
+      font-size: 1.05rem;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 27px;
+    }
+
+    .category {
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: .78rem;
+      cursor: pointer;
+      background: var(--surface);
+      transition: .2s;
+    }
+
+    .category.active,
+    .category:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .section-title {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin: 25px 0;
+      font-size: 1.35rem;
+    }
+
+    .search {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      margin: 15px 0 25px;
+      font-size: .9rem;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--purple);
+    }
+
+    .post {
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post-meta {
+      color: var(--cyan);
+      font-size: .76rem;
+      margin-bottom: 9px;
+    }
+
+    .post h3 {
+      font-size: 1.25rem;
+      letter-spacing: -.025em;
+      margin-bottom: 7px;
+    }
+
+    .post h3 a:hover {
+      color: var(--purple);
+    }
+
+    .post p {
+      color: var(--muted);
+      font-size: .92rem;
+      max-width: 700px;
+    }
+
+    .read {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--cyan);
+      font-size: .85rem;
+    }
+
+    .read:hover {
+      color: var(--purple);
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 30px 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 70px;
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    @media (max-width: 600px) {
+      nav .wrap {
+        align-items: flex-start;
+      }
+
+      .nav-right {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-links {
+        gap: 10px;
+        font-size: .75rem;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        Derartu <span>Dagne</span>
+      </a>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="{{ '/' | relative_url }}">Home</a>
+          <a href="{{ '/' | relative_url }}#research">Research</a>
+          <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        </div>
+
+        <button class="theme" id="themeToggle" type="button">
+          Light mode
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <header class="hero">
+      <div class="eyebrow">
+        LEARNING · EXPLORATION · RESEARCH
+      </div>
+
+      <h1>Ideas, tutorials, and notes on AI.</h1>
+
+      <p>
+        Welcome to my educational blog. I share clear explanations,
+        practical implementations, and research insights in artificial
+        intelligence, large language models, reinforcement learning,
+        and multi-agent systems.
+      </p>
+
+      <div class="categories">
+        <button class="category active" data-category="all" type="button">
+          All articles
+        </button>
+
+        <button class="category" data-category="llms" type="button">
+          LLMs
+        </button>
+
+        <button class="category" data-category="rag" type="button">
+          RAG
+        </button>
+
+        <button class="category" data-category="reinforcement-learning" type="button">
+          Reinforcement Learning
+        </button>
+
+        <button class="category" data-category="multi-agent-systems" type="button">
+          Multi-Agent Systems
+        </button>
+
+        <button class="category" data-category="practical-ai" type="button">
+          Practical AI
+        </button>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">Explore articles</h2>
+
+      <input
+        type="search"
+        id="searchInput"
+        class="search"
+        placeholder="Search educational articles..."
+        aria-label="Search articles"
+      >
+
+      <div id="postList">
+
+        {% assign articles = site.posts | sort: "date" | reverse %}
+
+        {% if articles.size > 0 %}
+
+          {% for post in articles %}
+
+            <article
+              class="post"
+              data-categories="{% if post.categories.size > 0 %}{% for cat in post.categories %}{{ cat | slugify }} {% endfor %}{% else %}uncategorized{% endif %}"
+              data-search="{{ post.title | downcase }} {{ post.description | default: '' | downcase }}">
+
+              <div class="post-meta">
+                {{ post.date | date: "%B %d, %Y" }}
+                · {{ post.categories | join: ", " | default: "General" }}
+              </div>
+
+              <h3>
+                <a href="{{ post.url | relative_url }}">
+                  {{ post.title }}
+                </a>
+              </h3>
+
+              <p>
+                {{ post.description | default: post.excerpt | strip_html | truncate: 180 }}
+              </p>
+
+              <a class="read" href="{{ post.url | relative_url }}">
+                Read article →
+              </a>
+
+            </article>
+
+          {% endfor %}
+
+        {% else %}
+
+          <article
+            class="post"
+            data-categories="llms"
+            data-search="understanding large language models an introduction to large language models.">
+
+            <div class="post-meta">
+              December 17, 2026 · llms
+            </div>
+
+            <h3>
+              <a href="{{ '/blog/understanding-large-language-models/' | relative_url }}">
+                Understanding Large Language Models
+              </a>
+            </h3>
+
+            <p>
+              An introduction to large language models.
+            </p>
+
+            <a class="read" href="{{ '/blog/understanding-large-language-models/' | relative_url }}">
+              Read article →
+            </a>
+
+          </article>
+
+        {% endif %}
+
+      </div>
+
+      <p class="empty" id="emptyMessage" hidden>
+        No articles found. Try another search.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © {{ site.time | date: "%Y" }} Derartu Dagne ·
+      Research · Learning · Artificial Intelligence
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById("themeToggle");
+
+    try {
+      const savedTheme = localStorage.getItem("derartu-site-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        root.dataset.theme = savedTheme;
+      }
+    } catch (error) {}
+
+    function updateTheme() {
+      themeButton.textContent =
+        root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+    }
+
+    updateTheme();
+
+    themeButton.addEventListener("click", () => {
+      root.dataset.theme =
+        root.dataset.theme === "dark" ? "light" : "dark";
+
+      try {
+        localStorage.setItem("derartu-site-theme", root.dataset.theme);
+      } catch (error) {}
+
+      updateTheme();
+    });
+
+    const categoryButtons = document.querySelectorAll(".category");
+    const searchInput = document.getElementById("searchInput");
+    const posts = document.querySelectorAll(".post");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    let selectedCategory = "all";
+
+    function filterPosts() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      posts.forEach(post => {
+        const categories = (post.dataset.categories || "").trim().split(/\s+/);
+        const searchText = (post.dataset.search || "").toLowerCase();
+
+        const matchesCategory =
+          selectedCategory === "all" ||
+          categories.includes(selectedCategory);
+
+        const matchesSearch = searchText.includes(query);
+        const show = matchesCategory && matchesSearch;
+
+        post.hidden = !show;
+        if (show) visible++;
+      });
+
+      emptyMessage.hidden = visible !== 0;
+    }
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        categoryButtons.forEach(item => {
+          item.classList.toggle("active", item === button);
+        });
+
+        filterPosts();
+      });
+    });
+
+    searchInput.addEventListener("input", filterPosts);
+  </script>
+
+</body>
+</html>
