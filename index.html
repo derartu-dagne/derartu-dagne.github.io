@@ -1,249 +1,242 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal academic and engineering portfolio focusing on language models, retrieval, and multi-agent AI.">
+  <meta name="description" content="Derartu Dagne — academic researcher and engineer working on language models, retrieval, reinforcement learning, and multi-agent AI.">
+  <meta name="theme-color" content="#fbfaf7">
   <title>Derartu Dagne | AI Research</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090b14;
-      --card: #111625;
-      --text: #eef1fa;
-      --muted: #9aa4bc;
-      --line: rgba(174, 188, 220, 0.14);
-      --accent: #7c8cff;
-      --cyan: #67dff2;
+      color-scheme: light;
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --text: #202433;
+      --muted: #697184;
+      --line: #e8e6e0;
+      --accent: #6658c8;
+      --accent-soft: #f0edff;
+      --cyan: #087f91;
       --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    [data-theme="light"] {
-      color-scheme: light;
-      --bg: #f7f8fc;
-      --card: #ffffff;
-      --text: #171b2a;
-      --muted: #596277;
-      --line: rgba(30, 41, 70, 0.12);
-      --accent: #5445c9;
-      --cyan: #087f9c;
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #10131d;
+      --surface: #181d2b;
+      --text: #edf0f8;
+      --muted: #a3abc0;
+      --line: #2a3040;
+      --accent: #a69aff;
+      --accent-soft: #282440;
+      --cyan: #75dce9;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
     body {
-      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      transition: background 0.2s, color 0.2s;
+      font-family: var(--sans);
+      line-height: 1.7;
+      transition: background .2s, color .2s;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(920px, calc(100% - 40px)); margin: auto; }
+    .wrap { width: min(1000px, calc(100% - 44px)); margin: auto; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 91%, transparent);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
-    .nav {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand { font-weight: 700; letter-spacing: -0.02em; }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--cyan); }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 750; letter-spacing: -.035em; }
+    .brand span { color: var(--accent); }
+    .nav-right, .nav-links { display: flex; align-items: center; }
+    .nav-right { gap: 22px; }
+    .nav-links { gap: 22px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--accent); }
     .theme-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font: inherit;
-      font-size: 0.8rem;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      padding: 7px 11px; border-radius: 7px; font: inherit; font-size: .8rem; cursor: pointer;
     }
     .hero {
-      padding: 76px 0 54px;
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 40px;
-      align-items: center;
+      padding: 92px 0 68px;
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, .8fr);
+      gap: 58px; align-items: center;
     }
-    .tag {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      letter-spacing: -0.035em;
-      margin-bottom: 16px;
-    }
-    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .eyebrow { color: var(--cyan); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 17px; }
+    h1 { max-width: 720px; font-size: clamp(2.25rem, 5vw, 3.55rem); line-height: 1.12; letter-spacing: -.055em; margin-bottom: 22px; }
+    .lead { max-width: 660px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
     .btn {
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--card);
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 15px; border: 1px solid var(--line); border-radius: 7px;
+      background: var(--surface); font-size: .88rem; font-weight: 600;
+      transition: border-color .2s, transform .2s;
     }
-    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: white; }
+    .profile {
+      padding: 25px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface);
     }
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .initials {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 10px; background: var(--accent-soft); color: var(--accent);
+      font-weight: 750; margin-bottom: 17px;
     }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .chip {
-      font-size: 0.74rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-    }
-    section { padding: 36px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 1.35rem; letter-spacing: -0.025em; margin-bottom: 16px; }
-    .focus-copy { display: grid; gap: 12px; max-width: 68ch; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card h3 { font-size: 1rem; margin-bottom: 8px; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
-    .card-link { display: inline-block; margin-top: 12px; font-size: 0.84rem; color: var(--cyan); }
-    .links-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-    footer {
-      padding: 28px 0 40px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.82rem;
-      display: flex;
-      justify-content: space-between;
-    }
+    .profile strong { display: block; font-size: 1.03rem; }
+    .profile p { margin-top: 5px; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+    section { padding: 42px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.35rem; letter-spacing: -.025em; margin-bottom: 17px; }
+    .section-copy { max-width: 72ch; color: var(--muted); display: grid; gap: 12px; }
+    .interest-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; max-width: 780px; }
+    .interest-list li { color: var(--muted); padding-left: 18px; position: relative; }
+    .interest-list li::before { content: ""; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; position: absolute; left: 0; top: .72em; }
+    .project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .project { padding-top: 15px; border-top: 2px solid var(--line); }
+    .project .kind { color: var(--cyan); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 9px; }
+    .project h3 { font-size: 1rem; margin-bottom: 8px; }
+    .project p { color: var(--muted); font-size: .88rem; }
+    .text-link { display: inline-block; margin-top: 12px; color: var(--accent); font-size: .86rem; font-weight: 600; }
+    .connect-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 34px; color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
     @media (max-width: 760px) {
-      .hero, .grid3 { grid-template-columns: 1fr; }
-      .hero { padding-top: 48px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 65px 0 48px; }
+      .profile { max-width: 440px; }
+      .project-list { grid-template-columns: 1fr; gap: 26px; }
+    }
+    @media (max-width: 560px) {
+      .nav { align-items: flex-start; padding: 15px 0; }
+      .nav-right { gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links { gap: 12px; font-size: .78rem; }
+      .interest-list { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#top">Derartu Dagne</a>
-      <nav class="nav-links">
-        <a href="#focus">Focus</a>
-        <a href="#projects">Projects</a>
-        <a href="/blog/">Blog</a>
-        <a href="#connect">Connect</a>
-        <button class="theme-btn" id="themeBtn" type="button">Light</button>
-      </nav>
+      <a class="brand" href="#top">Derartu <span>Dagne</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="/blog/">Blog</a>
+          <a href="#connect">Connect</a>
+        </nav>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Dark mode</button>
+      </div>
     </div>
   </header>
 
   <main class="wrap" id="top">
     <div class="hero">
       <div>
-        <div class="tag">AI Research · Open Engineering</div>
-        <h1>Knowledge-grounded and cooperative AI systems.</h1>
-        <p class="lead">I design, fine-tune, and evaluate language models, retrieval pipelines, and multi-agent architectures for practical, low-resource domains.</p>
-        <div class="btn-row">
-          <a class="btn primary" href="#projects">Selected Work</a>
-          <a class="btn" href="/blog/">Read Blog</a>
-          <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <div class="eyebrow">AI Research · Open Engineering</div>
+        <h1>Building knowledge-grounded and cooperative AI systems.</h1>
+        <p class="lead">I work on language models, retrieval-augmented systems, reinforcement learning, and multi-agent architectures for practical applications in low-resource settings.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Selected work</a>
+          <a class="btn" href="/blog/">Read the blog</a>
+          <a class="btn" href="https://github.com/derartu-dagne" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
-      <aside class="card">
-        <div class="avatar">DD</div>
+      <aside class="profile">
+        <div class="initials" aria-hidden="true">DD</div>
         <strong>Derartu Dagne</strong>
-        <p class="muted" style="margin-top:4px">PhD Researcher, Computer Science<br>Adama Science & Technology University</p>
-        <div class="chips">
-          <span class="chip">LLMs</span>
-          <span class="chip">RL / RLHF</span>
-          <span class="chip">GraphRAG</span>
-          <span class="chip">Multi-Agent</span>
-        </div>
+        <p>PhD Researcher in Computer Science<br>Adama Science and Technology University</p>
       </aside>
     </div>
 
-    <section id="focus">
-      <h2>Research Focus</h2>
-      <div class="muted focus-copy">
-        <p>My work bridges language modeling, preference alignment, and structured knowledge retrieval so automated systems can reason reliably across languages.</p>
-        <p>Alongside academic research, I share open-source implementations and technical notes covering fine-tuning, reinforcement learning, and retrieval architectures.</p>
+    <section id="research">
+      <h2>Research focus</h2>
+      <div class="section-copy">
+        <p>My research explores how language models can use external knowledge, follow human preferences, and coordinate with specialized agents to produce more reliable responses.</p>
+        <p>I am particularly interested in multilingual and knowledge-grounded AI systems for domains where data and computational resources are limited.</p>
       </div>
     </section>
 
+    <section id="interests">
+      <h2>Areas of interest</h2>
+      <ul class="interest-list">
+        <li>Large Language Models (LLMs)</li>
+        <li>Reinforcement Learning and RLHF</li>
+        <li>Retrieval-Augmented Generation and GraphRAG</li>
+        <li>Multi-Agent Systems</li>
+        <li>Natural Language Processing</li>
+        <li>Applied AI and Python</li>
+      </ul>
+    </section>
+
     <section id="projects">
-      <h2>Selected Projects & Notes</h2>
-      <div class="grid3">
-        <article class="card">
-          <div class="tag" style="margin-bottom:6px">Code · RL & Alignment</div>
+      <h2>Selected projects and notes</h2>
+      <div class="project-list">
+        <article class="project">
+          <div class="kind">Code · Reinforcement learning</div>
           <h3>LLM Reinforcement Learning</h3>
-          <p>Implementations and educational notebooks covering PPO, DPO, GRPO, and multi-agent RL fundamentals.</p>
-          <a class="card-link" href="https://github.com" target="_blank" rel="noopener">View Repository →</a>
+          <p>Educational implementations and notebooks covering policy optimization, preference alignment, and multi-agent reinforcement learning.</p>
+          <a class="text-link" href="https://github.com/derartu-dagne/LLM-Optimizations-and-Enhancement" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </article>
-        <article class="card">
-          <div class="tag" style="margin-bottom:6px">Research · KG-RAG</div>
-          <h3>Knowledge-Grounded QA</h3>
-          <p>Retrieval and knowledge-graph pipelines supporting multilingual domain assistance in Afaan Oromo, Amharic, and English.</p>
-          <a class="card-link" href="https://github.com" target="_blank" rel="noopener">Explore Work →</a>
+        <article class="project">
+          <div class="kind">Research · Knowledge retrieval</div>
+          <h3>Knowledge-Grounded Question Answering</h3>
+          <p>Retrieval and knowledge-graph workflows for multilingual domain assistance in Afaan Oromo, Amharic, and English.</p>
+          <a class="text-link" href="#research">Research focus ↑</a>
         </article>
-        <article class="card">
-          <div class="tag" style="margin-bottom:6px">Writing · Tutorials</div>
-          <h3>Technical Blog & Notes</h3>
-          <p>Guides on parameter-efficient fine-tuning (LoRA/QLoRA), vector retrieval, and agent coordination.</p>
-          <a class="card-link" href="/blog/">Browse Posts →</a>
+        <article class="project">
+          <div class="kind">Writing · Tutorials</div>
+          <h3>Technical Blog and Notes</h3>
+          <p>Explanations and practical notes on language models, fine-tuning, retrieval, and agent coordination.</p>
+          <a class="text-link" href="/blog/">Browse articles →</a>
         </article>
       </div>
     </section>
 
     <section id="connect">
       <h2>Connect</h2>
-      <p class="muted">Reach out for research collaboration, academic discussions, or open-source projects.</p>
-      <div class="links-bar">
-        <a class="btn" href="https://google.com" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a class="btn" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+      <p class="section-copy">For research collaboration, academic discussions, or open-source projects, you can find my work on GitHub or get in touch through my academic profiles.</p>
+      <div class="connect-links">
+        <a class="btn" href="https://github.com/derartu-dagne" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <span>© <span id="yr"></span> Derartu Dagne</span>
-    <span>Addis Ababa, Ethiopia</span>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Derartu Dagne</span>
+      <span>Research · Learning · Artificial Intelligence</span>
+    </div>
   </footer>
 
   <script>
     const root = document.documentElement;
-    const btn = document.getElementById('themeBtn');
-    const saved = localStorage.getItem('site-theme');
-    if (saved) root.dataset.theme = saved;
-    btn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
-    btn.onclick = () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      localStorage.setItem('site-theme', next);
-      btn.textContent = next === 'dark' ? 'Light' : 'Dark';
-    };
-    document.getElementById('yr').textContent = new Date().getFullYear();
+    const themeButton = document.getElementById("themeBtn");
+    const THEME_KEY = "derartu-site-theme";
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      themeButton.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") applyTheme(savedTheme);
+      else applyTheme("light");
+    } catch (error) {
+      applyTheme("light");
+    }
+
+    themeButton.addEventListener("click", () => {
+      const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try { localStorage.setItem(THEME_KEY, nextTheme); } catch (error) {}
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
