@@ -8,8 +8,6 @@ categories:
 description: "An accessible exploration of Group Relative Policy Optimization, its underlying principles, mathematical formulation, and role in training large language models."
 ---
 
-# Understanding GRPO: A Different Approach to Reinforcement Learning for LLMs
-
 Reinforcement learning has become an important part of modern large language model development. While supervised fine-tuning teaches a model to generate responses from examples, reinforcement learning provides another way to improve its behavior by evaluating the quality of its outputs and optimizing the model based on feedback.
 
 Several algorithms have been developed for this purpose. One particularly interesting approach is **Group Relative Policy Optimization (GRPO)**, introduced in the DeepSeekMath paper by Shao et al. (2024).
