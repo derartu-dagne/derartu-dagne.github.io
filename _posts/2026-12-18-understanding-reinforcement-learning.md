@@ -8,27 +8,17 @@ categories:
 description: "An accessible exploration of Group Relative Policy Optimization, its underlying principles, mathematical formulation, and role in training large language models."
 ---
 
-Reinforcement learning has become an important part of modern large language model development. While supervised fine-tuning teaches a model to generate responses from examples, reinforcement learning provides another way to improve its behavior by evaluating the quality of its outputs and optimizing the model based on feedback.
+Reinforcement learning has become an important part of modern large language model development. While supervised fine-tuning teaches a model to generate responses from examples, reinforcement learning provides another way to improve its behavior by evaluating the quality of its outputs and optimizing the model based on feedback. Several algorithms have been developed for this purpose. One particularly interesting approach is **Group Relative Policy Optimization (GRPO)**, introduced in the DeepSeekMath paper by Shao et al. (2024).
 
-Several algorithms have been developed for this purpose. One particularly interesting approach is **Group Relative Policy Optimization (GRPO)**, introduced in the DeepSeekMath paper by Shao et al. (2024).
-
-What makes GRPO interesting is its approach to evaluating generated responses. Instead of relying on a separate value model to estimate how good an action is, it generates multiple responses to the same prompt and compares their rewards. This provides a relative learning signal that guides the model toward better outputs.
-
-To understand why this approach matters, let's first look at the reinforcement learning techniques that motivated its development.
+What makes GRPO interesting is its approach to evaluating generated responses. Instead of relying on a separate value model to estimate how good an action is, it generates multiple responses to the same prompt and compares their rewards. This provides a relative learning signal that guides the model toward better outputs. To understand why this approach matters, let's first look at the reinforcement learning techniques that motivated its development.
 
 ## From PPO to GRPO
 
-Proximal Policy Optimization (PPO) is one of the widely used policy optimization algorithms in reinforcement learning. Introduced by Schulman et al. (2017), PPO improves a policy through repeated updates while limiting how much the policy changes during each optimization step.
+Proximal Policy Optimization (PPO) is one of the widely used policy optimization algorithms in reinforcement learning. Introduced by Schulman et al. (2017), PPO improves a policy through repeated updates while limiting how much the policy changes during each optimization step. In language model training, the policy represents the model that generates text. Given an input prompt, the model predicts a sequence of tokens to construct a response. A reward function then evaluates the generated response according to a particular objective.
 
-In language model training, the policy represents the model that generates text. Given an input prompt, the model predicts a sequence of tokens to construct a response. A reward function then evaluates the generated response according to a particular objective.
+Traditional PPO-based language model training commonly uses two models: an actor and a critic. The actor generates responses, while the critic estimates their expected value. These value estimates help calculate the advantage, which indicates whether an action performed better or worse than expected. Although this approach is effective, training an additional value model introduces computational and memory overhead.
 
-Traditional PPO-based language model training commonly uses two models: an actor and a critic. The actor generates responses, while the critic estimates their expected value. These value estimates help calculate the advantage, which indicates whether an action performed better or worse than expected.
-
-Although this approach is effective, training an additional value model introduces computational and memory overhead.
-
-GRPO addresses this challenge by changing how the advantage is estimated. Rather than training a separate critic, it evaluates several responses generated for the same prompt and uses their reward distribution to calculate relative advantages.
-
-This is the central idea behind GRPO.
+GRPO addresses this challenge by changing how the advantage is estimated. Rather than training a separate critic, it evaluates several responses generated for the same prompt and uses their reward distribution to calculate relative advantages. This is the central idea behind GRPO.
 
 ## What Makes GRPO Different?
 
@@ -36,31 +26,17 @@ Imagine asking a language model to solve a mathematical problem:
 
 *What is 15 multiplied by 8?*
 
-Instead of generating only one answer, GRPO generates several candidate responses for the same question. For example, the model might produce 120, 110, 120, and 125.
-
-A reward function evaluates these responses based on mathematical correctness. The correct answers receive higher rewards than the incorrect ones.
-
-The algorithm then compares the rewards within the group. Responses performing better than the group average receive positive advantages, while responses performing below the average receive negative advantages.
-
-These advantages influence the model's subsequent policy updates.
-
-The important point is that GRPO does not simply ask whether a response is good or bad in isolation. It considers how well that response performs relative to other responses generated for the same prompt.
+Instead of generating only one answer, GRPO generates several candidate responses for the same question. For example, the model might produce 120, 110, 120, and 125. A reward function evaluates these responses based on mathematical correctness. The correct answers receive higher rewards than the incorrect ones. The algorithm then compares the rewards within the group. Responses performing better than the group average receive positive advantages, while responses performing below the average receive negative advantages. These advantages influence the model's subsequent policy updates. The important point is that GRPO does not simply ask whether a response is good or bad in isolation. It considers how well that response performs relative to other responses generated for the same prompt.
 
 ## How Does GRPO Estimate Advantages?
 
-Advantage estimation is an important part of policy optimization. It provides information about whether a particular action should become more or less likely under the updated policy.
+Advantage estimation is an important part of policy optimization. It provides information about whether a particular action should become more or less likely under the updated policy. GRPO estimates advantages using the rewards obtained from a group of generated responses. For a group containing $G$ responses, the normalized advantage of response $i$ can be expressed as:
 
-GRPO estimates advantages using the rewards obtained from a group of generated responses.
+$$
+A_i = \frac{r_i - \operatorname{mean}(R)}{\operatorname{std}(R) + \epsilon}
+$$
 
-For a group containing \(G\) responses, the normalized advantage of response \(i\) can be expressed as:
-
-\[
-A_i =
-\frac{r_i-\operatorname{mean}(R)}
-{\operatorname{std}(R)+\epsilon}
-\]
-
-Here, \(r_i\) represents the reward assigned to an individual response, while \(\operatorname{mean}(R)\) and \(\operatorname{std}(R)\) represent the mean and standard deviation of rewards within the group. The small constant \(\epsilon\) prevents numerical instability.
+Here, $r_i$ represents the reward assigned to an individual response, while $\operatorname{mean}(R)$ and $\operatorname{std}(R)$ represent the mean and standard deviation of rewards within the group. The small constant $\epsilon$ prevents numerical instability.
 
 This normalization makes it possible to evaluate each response according to its relative performance.
 
@@ -74,24 +50,17 @@ After estimating advantages, GRPO updates the policy to increase the probability
 
 It adopts a clipped policy optimization objective inspired by PPO. The probability ratio compares the probability assigned to a generated token by the updated policy with the probability assigned by the previous policy.
 
-\[
-\rho_{i,t}(\theta)=
-\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}
-{\pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q,o_{i,<t})}
-\]
+$$
+\rho_{i,t}(\theta) = \frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}{\pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q,o_{i,<t})}
+$$
 
 The clipped objective is:
 
-\[
-L_{\mathrm{clip}} =
-\min\left(
-\rho_{i,t}(\theta)A_i,
-\operatorname{clip}
-(\rho_{i,t}(\theta),1-\delta,1+\delta)A_i
-\right)
-\]
+$$
+L_{\mathrm{clip}} = \min\left(\rho_{i,t}(\theta)A_i, \operatorname{clip}(\rho_{i,t}(\theta),1-\delta,1+\delta)A_i\right)
+$$
 
-In these expressions, \(\pi_\theta\) represents the updated policy, \(\pi_{\theta_{\mathrm{old}}}\) represents the previous policy, and \(\delta\) determines the clipping range.
+In these expressions, $\pi_\theta$ represents the updated policy, $\pi_{\theta_{\mathrm{old}}}$ represents the previous policy, and $\delta$ determines the clipping range.
 
 Clipping limits the influence of large policy changes during optimization. This helps prevent updates from becoming excessively large and destabilizing the training process.
 
